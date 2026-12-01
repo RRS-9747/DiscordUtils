@@ -387,7 +387,7 @@ public final class LeaderboardCardRenderer {
         }
         try {
             HttpURLConnection conn = (HttpURLConnection) URI.create(url).toURL().openConnection();
-            conn.setRequestProperty("User-Agent", "DiscordUtils/26.1");
+            conn.setRequestProperty("User-Agent", "DiscordUtils/26.2");
             conn.setConnectTimeout(4000);
             conn.setReadTimeout(4000);
             try {
@@ -440,7 +440,7 @@ public final class LeaderboardCardRenderer {
         }
         try {
             HttpURLConnection conn = (HttpURLConnection) URI.create(url).toURL().openConnection();
-            conn.setRequestProperty("User-Agent", "DiscordUtils/26.1");
+            conn.setRequestProperty("User-Agent", "DiscordUtils/26.2");
             conn.setConnectTimeout(4000);
             conn.setReadTimeout(4000);
             try {

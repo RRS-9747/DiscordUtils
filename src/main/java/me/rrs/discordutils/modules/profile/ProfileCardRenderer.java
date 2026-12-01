@@ -915,7 +915,7 @@ public final class ProfileCardRenderer {
 
     private BufferedImage downloadImage(String urlStr) throws IOException {
         HttpURLConnection conn = (HttpURLConnection) URI.create(urlStr).toURL().openConnection();
-        conn.setRequestProperty("User-Agent", "DiscordUtils/26.1");
+        conn.setRequestProperty("User-Agent", "DiscordUtils/26.2");
         conn.setConnectTimeout(5000);
         conn.setReadTimeout(5000);
         try {
