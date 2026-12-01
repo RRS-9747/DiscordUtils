@@ -1,0 +1,94 @@
+# ==============================================================================
+#  DiscordUtils — Live Server Status & Bot Activity (modules/status.yml)
+# ==============================================================================
+#  QUICK START:
+#    1. Set your Server.Name and Server.Address below.
+#    2. Run "/status setup" in any Discord channel to pin a live auto-updating panel!
+#    3. Players can also run "/status view" anytime for instant TPS, 24h Graph & roster.
+# ==============================================================================
+
+Version: '${project.version}'
+
+# Discord slash command name (/status view, /status setup, /status remove)
+Command: "status"
+
+# How often pinned status panels refresh (in seconds, minimum 15)
+Update-Interval: 30
+
+# ==============================================================================
+#  Server Identity
+# ==============================================================================
+Server:
+  Name: "My Minecraft Server"
+  Address: "play.example.com"
+
+# ==============================================================================
+#  Status Embed Layout
+# ==============================================================================
+Embed:
+  Thumbnail: ""
+  Footer: "Live Status • Click Online Players to view roster"
+  Fields:
+    Show-TPS: true
+    Show-MSPT: true
+    Show-Uptime: true
+    Show-Version: true
+    Show-Address: true
+  Online:
+    Title: "🟢 {server} — Online"
+    Description: "Server is online! Connect at **`{ip}`**"
+    Color: "#22C55E"
+  Offline:
+    Title: "🔴 {server} — Offline"
+    Description: "The server is currently offline or restarting."
+    Color: "#EF4444"
+
+# ==============================================================================
+#  Dynamic Rotating Bot Activity
+#  Placeholders: {online}, {max}, {tps}, {uptime}, {ip}, plus %PlaceholderAPI%
+# ==============================================================================
+Dynamic-Activity:
+  Enabled: true
+  Interval: 30 # seconds (minimum 15)
+  Entries:
+    - Type: "PLAYING"
+      Text: "with {online}/{max} players"
+    - Type: "WATCHING"
+      Text: "{ip} • TPS {tps}"
+    - Type: "LISTENING"
+      Text: "uptime {uptime}"
+
+# ==============================================================================
+#  Staff-Only Server Health Diagnostics Button
+# ==============================================================================
+Health:
+  # Discord Role IDs allowed to click 🔧 Server Health (Administrators are always allowed)
+  Allowed-Role-IDs: []
+
+# ==============================================================================
+#  Locked Voice Channel Stat Counters
+#  Note: Minimum interval is 600s (10 min) to respect Discord's channel rename rate limit.
+# ==============================================================================
+Voice-Counters:
+  Enabled: false
+  Interval: 600
+  Channels:
+    - Channel-ID: ""
+      Format: "🟢 Online: {online}/{max}"
+    - Channel-ID: ""
+      Format: "⚡ TPS: {tps}"
+
+# ==============================================================================
+#  Optional Server Start / Stop Alerts
+# ==============================================================================
+Alerts:
+  Enabled: false
+  Channel-ID: ""
+  Start:
+    Title: "🟢 {server} is Online"
+    Description: "The server has started and is accepting players!"
+    Color: "#22C55E"
+  Stop:
+    Title: "🔴 {server} is Shutting Down"
+    Description: "The server is going offline for maintenance or restart."
+    Color: "#EF4444"

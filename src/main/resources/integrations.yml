@@ -1,0 +1,174 @@
+# ==============================================================================
+#  DiscordUtils — Third-Party Plugin Integrations (modules/integrations.yml)
+# ==============================================================================
+#  All hooks activate AUTOMATICALLY when the matching plugin is installed!
+#  No extra setup needed — just set Enabled: true and paste your Channel-ID.
+#
+#  Need a Channel ID?
+#    Discord Settings -> Advanced -> Enable "Developer Mode"
+#    Right-click the target Discord channel -> "Copy Channel ID"
+# ==============================================================================
+
+Version: '${project.version}'
+
+# ==============================================================================
+#  1. Moderation Log (LiteBans, LibertyBans, AdvancedBan + Vanilla Kicks/Bans)
+# ==============================================================================
+Mod-Log:
+  Enabled: false
+  Channel-ID: ""
+  # Also log vanilla Paper /kick and /ban commands
+  Log-Vanilla-Kicks: true
+
+  # Customize embed colors (HEX codes) for each punishment type
+  Colors:
+    Ban: "#EF4444"
+    Mute: "#F59E0B"
+    Kick: "#F97316"
+    Warn: "#EAB308"
+    Unpunish: "#22C55E"
+
+  # Customize embed text & field labels
+  # Placeholders: {emoji}, {type}, {player}, {staff}
+  Embed:
+    Title: "{emoji} Moderation Action: {type}"
+    Thumbnail: "https://minotar.net/helm/{PLAYER}/100.png"
+    Player-Label: "👤 Player"
+    Staff-Label: "🛡️ Staff"
+    Duration-Label: "⏱️ Duration"
+    Reason-Label: "📝 Reason"
+    Footer: ""
+
+# ==============================================================================
+#  2. Anti-Cheat Alerts (GrimAC, Vulcan)
+# ==============================================================================
+Anti-Cheat:
+  Enabled: false
+  Channel-ID: ""
+  # Minimum Violation Level (VL) before alerting Discord (prevents low-VL spam)
+  Min-VL: 5
+  # Seconds to wait before posting another alert for the same player + check
+  Cooldown-Seconds: 10
+
+  # Placeholders: {engine}, {player}, {check}
+  Embed:
+    Title: "🚨 {engine} Alert"
+    Avatar-URL: "https://minotar.net/helm/{PLAYER}/100.png"
+    Color: "#EF4444"
+    Player-Label: "Player"
+    Check-Label: "Check"
+    VL-Label: "VL"
+    Ping-Label: "Ping"
+    TPS-Label: "Server TPS"
+
+# ==============================================================================
+#  3. Vote Feed (NuVotifier)
+# ==============================================================================
+Vote-Feed:
+  Enabled: false
+  Channel-ID: ""
+  # Placeholders: {player}, {service}
+  Title: "New Server Vote!"
+  Message: "🗳️ **{player}** just voted on **{service}**! Thank you for supporting the server!"
+  Color: "#22C55E"
+  Avatar-URL: "https://minotar.net/helm/{PLAYER}/100.png"
+  Footer: ""
+
+# ==============================================================================
+#  4. RPG Skills Command (AuraSkills, mcMMO)
+#     Automatically registers /skills in Discord when AuraSkills or mcMMO is installed
+# ==============================================================================
+Skills:
+  Enabled: true
+  Command: "skills"
+  Color: "#A855F7"
+  # Placeholders: {player}, {engine}
+  Title: "⚔️ {player}'s {engine} Skills"
+  Thumbnail: "https://minotar.net/helm/{PLAYER}/100.png"
+  Empty-Message: "No skill data available yet for **{player}**."
+
+# ==============================================================================
+#  5. Auction House Live Feed (zAuctionHouse, AuctionHouse)
+#     Posts high-value listings & sales to a Discord marketplace channel
+# ==============================================================================
+Auction-House:
+  Enabled: false
+  Channel-ID: ""
+  # Only post listings/sales at or above this price (0 = post everything)
+  Min-Price: 0
+  Post-Listings: true
+  Post-Sales: true
+  Currency-Symbol: "$"
+  Listing-Color: "#38BDF8"
+  Sale-Color: "#22C55E"
+  Listing-Title: "🏷️ New Auction Listing"
+  Sale-Title: "🤝 Auction Item Sold!"
+  Seller-Label: "👤 Seller"
+  Buyer-Label: "🛒 Buyer"
+  Item-Label: "📦 Item"
+  Price-Label: "💰 Price"
+
+# ==============================================================================
+#  6. Offline Chest Shop Sale Feed (QuickShop-Hikari, ChestShop)
+#     Posts shop sales to a Discord channel & optionally @mentions the linked owner
+# ==============================================================================
+Chest-Shop:
+  Enabled: false
+  Channel-ID: ""
+  # true = only post when the shop owner is offline; false = post all sales
+  Only-When-Owner-Offline: true
+  # Automatically @mention the shop owner if their Discord account is linked
+  Mention-Linked-Owner: true
+  Min-Price: 0
+  Currency-Symbol: "$"
+  Color: "#10B981"
+  Title: "🏪 Chest Shop Sale"
+  Owner-Label: "👤 Shop Owner"
+  Buyer-Label: "🛒 Buyer"
+  Item-Label: "📦 Item"
+  Price-Label: "💰 Total"
+
+# ==============================================================================
+#  7. Skyblock Island Viewer (SuperiorSkyblock2, BentoBox, IridiumSkyblock)
+#     Automatically registers /island in Discord when a Skyblock plugin is installed
+# ==============================================================================
+Skyblock:
+  Enabled: true
+  Command: "island"
+  Color: "#38BDF8"
+  # Placeholders: {player}, {engine}
+  Title: "🏝️ {player}'s Skyblock Island"
+  Thumbnail: "https://minotar.net/helm/{PLAYER}/100.png"
+  Empty-Message: "**{player}** does not belong to an island yet."
+
+# ==============================================================================
+#  8. CoreProtect Quick Lookup (Staff-Only /lookup <player> [hours])
+#     Automatically registers /lookup when CoreProtect is installed
+# ==============================================================================
+CoreProtect:
+  Enabled: true
+  Command: "lookup"
+  # Discord Role IDs allowed to run /lookup (Administrators are always allowed)
+  Allowed-Role-IDs: []
+  Default-Hours: 24
+  Max-Results: 15
+  Ephemeral: true
+  Color: "#38BDF8"
+  # Placeholders: {player}, {hours}
+  Title: "🔍 CoreProtect Lookup: {player} ({hours}h)"
+
+# ==============================================================================
+#  9. Tebex / CraftingStore Purchase Feed
+#     Hooks CraftingStore automatically AND works with Tebex/any store via:
+#       /du purchase {username} {package} {price}
+# ==============================================================================
+Store-Feed:
+  Enabled: false
+  Channel-ID: ""
+  # Placeholders: {player}, {package}, {price}
+  Title: "💎 New Store Purchase!"
+  Message: "Thank you **{player}** for supporting the server with **{package}**!"
+  Color: "#F59E0B"
+  Avatar-URL: "https://minotar.net/helm/{PLAYER}/100.png"
+  Price-Label: "💰 Amount"
+  Footer: "Thank you for supporting our community!"

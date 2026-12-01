@@ -1,0 +1,75 @@
+# ==============================================================================
+#  DiscordUtils — BedWars PNG Card Layout Designer (cards/bedwars.yml)
+# ==============================================================================
+#  TIP 1: Changes apply INSTANTLY when you save this file!
+#  TIP 2: Set "Debug-Grid: true" to overlay a 50px X/Y coordinate ruler on the PNG.
+# ==============================================================================
+
+Debug-Grid: false
+
+Canvas:
+  Width: 900
+  Height: 520
+  Font: ""               # optional .ttf inside plugins/DiscordUtils/fonts/
+  Gradient-Start: "#0B1120"
+  Gradient-End: "#1E293B"
+
+Panel-Style:
+  Fill-Color: "#0F172A"
+  Fill-Opacity: 190
+  Border-Color: "#FFFFFF"
+  Border-Opacity: 34
+  Corner-Radius: 18
+
+Elements:
+  Header:
+    Visible: true
+    X: 24
+    Y: 20
+    Width: 852
+    Height: 84
+    Show-Avatar: true
+    Avatar-Size: 60
+    Title-Font-Size: 28
+    Title-Color: "#FFFFFF"
+    Show-Badge: true
+    Show-Status-Pill: true
+
+  Character:
+    Visible: true
+    X: 24
+    Y: 120
+    Width: 260
+    Height: 376
+
+  Ratios:
+    Visible: true
+    X: 300
+    Y: 120
+    Width: 576
+    Height: 74
+    Gap: 10
+    FKDR-Color: "#F59E0B"
+    WLR-Color: "#22C55E"
+    KDR-Color: "#38BDF8"
+    WinRate-Color: "#A855F7"
+
+  Stats:
+    Visible: true
+    X: 300
+    Y: 208
+    Width: 576
+    Height: 288
+    Columns: 2           # 1, 2, or 3 columns
+    Max-Stats: 8
+    Gap-X: 14
+    Gap-Y: 10
+    Tile-Fill-Color: "#1E293B"
+    Tile-Fill-Opacity: 175
+    Tile-Radius: 12
+    Label-Color: "#94A3B8"
+    Value-Color: "#FFFFFF"
+
+# Add custom logos, watermarks, PAPI text, or boxes anywhere on the BedWars card!
+# Placeholders for TEXT: {PLAYER}, {FKDR}, {WLR}, {KDR}, {WINRATE}, plus any %PlaceholderAPI%
+Custom-Elements: []

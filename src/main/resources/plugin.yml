@@ -1,24 +1,79 @@
 name: DiscordUtils
 version: '${project.version}'
 main: me.rrs.discordutils.DiscordUtils
-api-version: '1.13'
+api-version: '26.3'
 authors: [ RRS ]
-description: DiscordUtils
+description: Discord utility suite for Minecraft servers (Profile, ChatSync, ServerStatus, Leaderboards, RoleSync, BedWars)
 website: https://discord.gg/fV4P2yMSgR
 folia-supported: true
 
+depend:
+  - PlaceholderAPI
 softdepend:
   - DiscordSRV
+  - EssentialsDiscordLink
   - BedWars1058
   - MBedwars
   - BedWars
-  - EssentialsDiscordLink
   - ajLeaderboards
-depend:
-  - PlaceholderAPI
+  - LuckPerms
+  - floodgate
+  - Geyser-Spigot
+  - SuperVanish
+  - PremiumVanish
+  - LiteBans
+  - LibertyBans
+  - AdvancedBan
+  - GrimAC
+  - Vulcan
+  - Votifier
+  - NuVotifier
+  - AuraSkills
+  - mcMMO
+  - Lands
+  - Towny
+  - SimpleClans
+  - zAuctionHouseV3
+  - zAuctionHouse
+  - AuctionHouse
+  - QuickShop-Hikari
+  - QuickShop
+  - ChestShop
+  - SuperiorSkyblock2
+  - BentoBox
+  - IridiumSkyblock
+  - Essentials
+  - CMI
+  - CoreProtect
+  - CraftingStore
+  - Tebex
+
 commands:
   discordutils:
-    aliases: du
-    usage: /discordutils
-    description: Main command for DiscordUtils plugin
+    aliases: [ du ]
+    usage: /discordutils <reload|help|status>
+    description: Main administrative command for DiscordUtils
   profile:
+    usage: /profile <theme|mode|background|add|edit|remove|list|clear|preset>
+    description: Customize your profile card theme or manage Discord profile placeholders & custom card background
+  staffchat:
+    aliases: [ sc ]
+    usage: /sc <message>
+    description: Send a message to private staff chat synced with Discord
+
+permissions:
+  discordutils.admin:
+    description: Allows reloading DiscordUtils and managing profile/plugin configuration
+    default: op
+  discordutils.notify:
+    description: Receives update notifications when a newer release is available
+    default: op
+  discordutils.staffchat:
+    description: Allows sending and receiving messages in the private Staff Chat bridge
+    default: op
+  discordutils.profile.theme:
+    description: Allows players to select a custom PNG card theme via /profile theme
+    default: true
+  discordutils.profile.bio:
+    description: Allows players to set a custom bio on their profile via /profile bio
+    default: true

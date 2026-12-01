@@ -1,0 +1,76 @@
+# ==============================================================================
+#  DiscordUtils — ajLeaderboards Module (modules/leaderboard.yml)
+# ==============================================================================
+#  QUICK START:
+#    1. Requires ajLeaderboards installed (reads live directly — zero DB tables!)
+#    2. Players run "/top <board>" in Discord to view PNG Podium Cards or Embeds.
+#    3. Admins run "/leaderboard setup" or "/leaderboard hub" to pin live boards!
+#    4. Want to customize the PNG Podium Card layout? Edit cards/leaderboard.yml!
+# ==============================================================================
+
+Version: '${project.version}'
+
+# How often pinned live leaderboards edit their Discord messages (in seconds, minimum 15)
+Update-Interval: 60
+
+# ==============================================================================
+#  Player /top Command Settings
+# ==============================================================================
+Top-Command:
+  Name: "top"
+  Per-Page: 10
+  # Display mode for /top:
+  #   BOTH  = Starts on PNG Podium Card and shows the Card <-> Embed toggle button
+  #   CARD  = PNG Podium Card only (hides toggle button)
+  #   EMBED = Discord Embed only (hides toggle button)
+  Display-Mode: "BOTH"
+
+Components:
+  # Show the All Time / Daily / Weekly / Monthly timeframe switcher dropdown
+  Timeframe-Dropdown: true
+
+# ==============================================================================
+#  PNG Podium Card Background (Full layout/positions in cards/leaderboard.yml)
+# ==============================================================================
+Card:
+  # Local filename inside plugins/DiscordUtils/backgrounds/ or https:// image URL
+  Background-Image: ""
+  # Dark overlay strength over background images (0-100)
+  Background-Dim: 60
+
+# Boards shown in the Board Switcher Dropdown on /leaderboard hub (empty = all ajLB boards)
+Hub-Boards: []
+
+# ==============================================================================
+#  Auto #1 / Top-N Discord Role Rewards
+# ==============================================================================
+Role-Rewards:
+  Enabled: false
+  Entries:
+    - Guild-ID: ""
+      Role-ID: ""
+      Board: "statistic_player_kills"
+      Timeframe: "alltime"
+      Top-N: 1
+
+# ==============================================================================
+#  Rich Discord Embed Settings
+# ==============================================================================
+Embed:
+  # Placeholders: {board}, {timeframe}, {page}
+  Title: "🏆 Leaderboard - {board} ({timeframe})"
+  Color: "#FFD700"
+  Thumbnail: ""
+  Image: ""
+
+  Description:
+    Header: "Top players for **{board}** • `{timeframe}`"
+    # Placeholders: {position}, {player}, {score}
+    Format: "**#{position}** • {player} ━ `{score}`"
+    Empty: "No records to display yet."
+
+  Footer:
+    # Placeholders: {page}, {pages}, {timeframe}
+    # Linked Discord users also automatically see " • Your Rank: #X (score)"
+    Text: "Page {page}/{pages} • {timeframe}"
+    Icon-URL: ""

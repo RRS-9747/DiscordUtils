@@ -1,0 +1,36 @@
+# DiscordUtils Language File (English)
+# Copy this file to lang/<your_code>.yml (e.g. lang/es.yml) and set Config.Language in config.yml.
+
+common:
+  no_permission: "You don't have permission to use this command!"
+  module_disabled: "This module is currently disabled."
+  cooldown: "Please wait **{seconds}s** before doing that again."
+  session_expired: "This interactive view has expired. Please run the command again."
+  player_not_played: "`{player}` has not played on this server before."
+  account_not_linked: "Your Discord account is not linked to a Minecraft account!"
+
+command:
+  reloaded: "Configuration, language ({lang}), bot presence, and modules reloaded."
+  reload_failed: "Reload failed: {error}"
+  unknown_subcommand: "Unknown subcommand. Usage: /{label} <reload|status|help>"
+
+profile:
+  bio_updated: "Your profile bio has been updated!"
+  bio_cleared: "Your profile bio has been cleared."
+  bio_too_long: "Your bio is too long (maximum {max} characters)."
+  theme_updated: "Profile card theme updated to '{theme}'!"
+  bg_updated: "Profile card background set to '{value}'."
+  bg_reset: "Profile card background reset to default theme backdrop."
+  mode_updated: "Default profile display mode set to {mode}."
+
+leaderboard:
+  board_not_found: "The ajLeaderboards board `{board}` does not exist on this server."
+  player_not_found_on_board: "No recorded score found for **{player}** on **{board}** ({timeframe})."
+  find_player_result: "🔍 **{player}** on **{board}** ({timeframe})\nRank: **#{rank}** • Score: `{score}`{gap}"
+  find_player_gap: "\n📈 `{diff}` behind **#{next_rank}** ({next_player})"
+
+status:
+  panel_created: "Live server status panel created! (ID: `{id}`)"
+  panel_removed: "Removed live server status panel (`{id}`)."
+  panel_not_found: "No live status panel found in this channel."
+  health_no_permission: "Only server staff can view detailed server health diagnostics."

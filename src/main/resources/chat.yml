@@ -1,0 +1,94 @@
+# ==============================================================================
+#  DiscordUtils — ChatSync & Staff Chat Module (modules/chat.yml)
+# ==============================================================================
+#  QUICK START:
+#    1. Copy your Discord chat Channel ID (Right-click channel -> Copy ID)
+#    2. Paste it under Channel-ID below and run /du reload
+#    3. (Optional) Enable Webhook below to show players' Minecraft heads in Discord!
+# ==============================================================================
+
+Version: '${project.version}'
+
+# ID of the Discord text channel or thread for Minecraft <-> Discord chat sync
+Channel-ID: ""
+
+# ==============================================================================
+#  Discord -> Minecraft Formatting
+# ==============================================================================
+Discord-To-Minecraft:
+  Enabled: true
+  # Placeholders: {role} = Discord role color/tag, {user} = username, {message} = text + clickable attachments
+  Format: "&b[Discord] {role}&7{user}&8: &f{message}"
+  # Show "[Replying to User]" when someone replies to a message in Discord
+  Show-Replies: true
+
+# ==============================================================================
+#  Minecraft -> Discord Formatting & Events
+# ==============================================================================
+Minecraft-To-Discord:
+  Enabled: true
+  Format: "**{user}**: {message}"
+  Join-Message: "**{user}** joined the server"
+  Leave-Message: "**{user}** left the server"
+  # Hide real join/leave messages for vanished players
+  Respect-Vanish: true
+  # Send realistic fake leave/join messages when SuperVanish/PremiumVanish is toggled
+  Vanish-Fake-Join-Leave: true
+
+  # Optional EssentialsX / CMI AFK status announcements in Discord
+  AFK-Messages:
+    Enabled: false
+    Enter-Message: "💤 **{user}** is now AFK"
+    Leave-Message: "👋 **{user}** is no longer AFK"
+
+  # Special welcome embed for brand-new players joining for the very first time
+  First-Join:
+    Enabled: true
+    Message: "🎉 Welcome **{user}** to the server for the very first time!"
+    Color: "#38BDF8"
+
+  # Send player chat via Discord Webhook with the player's Minecraft head as the avatar
+  # How to create: Channel Settings -> Integrations -> Webhooks -> New Webhook -> Copy URL
+  Webhook:
+    Enabled: false
+    URL: ""
+    Username-Format: "{user}"
+    Avatar-URL: "https://minotar.net/helm/{PLAYER}/128.png"
+
+  # Forward player death messages as styled embeds
+  Death-Messages:
+    Enabled: true
+    Color: "#EF4444"
+
+  # Forward public player advancements as styled embeds
+  Advancements:
+    Enabled: true
+    Task-Color: "#F59E0B"
+    Goal-Color: "#38BDF8"
+    Challenge-Color: "#A855F7"
+
+# ==============================================================================
+#  Anti-Spam & Regex Filter
+# ==============================================================================
+Anti-Spam:
+  # Minimum milliseconds between bridged messages per player (0 = disabled)
+  Cooldown-Ms: 1000
+
+Filter:
+  Enabled: true
+  # Options: CENSOR (replaces matched text) or BLOCK (drops the entire message)
+  Action: "CENSOR"
+  Replacement: "[filtered]"
+  Blocked-Regex:
+    - "(?:https?://)?(?:www\\.)?(?:discord\\.gg|discord(?:app)?\\.com/invite)/\\S+"
+
+# ==============================================================================
+#  Private Staff Chat Bridge (/sc <message> <-> Discord Staff Channel)
+# ==============================================================================
+Staff-Chat:
+  Enabled: false
+  Channel-ID: ""
+  Permission: "discordutils.staffchat"
+  Minecraft-Format: "&c[Staff] &e{user}&8: &f{message}"
+  Discord-To-Minecraft-Format: "&c[Staff] &b[Discord] &e{user}&8: &f{message}"
+  Discord-Format: "🛡️ **{user}**: {message}"

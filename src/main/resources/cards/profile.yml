@@ -1,0 +1,95 @@
+# ==============================================================================
+#  DiscordUtils — Profile PNG Card Layout Designer (cards/profile.yml)
+# ==============================================================================
+#  TIP 1: Changes apply INSTANTLY when you save this file! Just click Refresh
+#         on Discord (no server restart or /du reload needed).
+#  TIP 2: Set "Debug-Grid: true" below to overlay a 50px X/Y coordinate ruler
+#         on the card while positioning elements. Set back to false when done!
+# ==============================================================================
+
+Debug-Grid: false
+
+Canvas:
+  Width: 900
+  Height: 520
+  # Optional custom .ttf font filename inside plugins/DiscordUtils/fonts/
+  # Leave empty to use Card.Font from modules/profile.yml (or system Sans-Serif)
+  Font: ""
+
+# Glass panel styling used across Header, Character, and Stats panels
+Panel-Style:
+  Fill-Color: "#0F172A"
+  Fill-Opacity: 185      # 0 (transparent) to 255 (solid)
+  Border-Color: "#FFFFFF"
+  Border-Opacity: 36     # 0 to 255
+  Corner-Radius: 18
+
+Elements:
+  Header:
+    Visible: true
+    X: 24
+    Y: 20
+    Width: 852
+    Height: 88
+    Show-Avatar: true
+    Avatar-Size: 60
+    Title-Font-Size: 30
+    Title-Color: "#FFFFFF"
+    Show-Status-Pill: true
+    Show-Category-Badge: true
+    Show-Custom-Badges: true
+    Show-Subtitle: true
+
+  Character:
+    Visible: true
+    X: 24
+    Y: 124
+    Width: 268
+    Height: 372
+    Label: "CHARACTER"
+    Show-Glow: true
+    Show-Bio: true
+    Show-Joined-Info: true
+
+  Stats:
+    Visible: true
+    X: 308
+    Y: 124
+    Width: 568
+    Height: 372
+    Label-Format: "STATISTICS • {CATEGORY}"
+    Columns: 2           # 1, 2, or 3 columns
+    Gap-X: 14
+    Gap-Y: 10
+    Tile-Fill-Color: "#1E293B"
+    Tile-Fill-Opacity: 170
+    Tile-Radius: 12
+    Label-Color: "#94A3B8"
+    Value-Color: "#FFFFFF"
+    Show-Accent-Bar: true
+    Show-Progress-Bars: true
+    Show-Footer: true
+
+# Add your own extra logos, watermarks, PAPI text, or boxes anywhere on the card!
+# Supported Types: TEXT, IMAGE, BOX
+# Placeholders for TEXT: {PLAYER}, {CATEGORY}, {AUTHOR}, plus any %PlaceholderAPI%
+Custom-Elements: []
+# Example:
+# Custom-Elements:
+#   - Type: TEXT
+#     Visible: true
+#     Text: "play.myserver.com"
+#     X: 876
+#     Y: 510
+#     Font-Size: 12
+#     Bold: true
+#     Color: "#38BDF8"
+#     Align: "RIGHT"      # LEFT, CENTER, or RIGHT
+#   - Type: IMAGE
+#     Visible: true
+#     Source: "logo.png"  # file in plugins/DiscordUtils/backgrounds/ or https:// URL
+#     X: 800
+#     Y: 28
+#     Width: 56
+#     Height: 56
+#     Corner-Radius: 10

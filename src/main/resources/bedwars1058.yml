@@ -1,6 +1,16 @@
 Version: '${project.version}'
 
 Command: "bedwars"
+Display-Mode: "BOTH" # BOTH (Card + Embed toggle), CARD (Card only), or EMBED (Embed only)
+
+Card:
+  Title: "BEDWARS"
+  Background-Image: ""
+
+Match-Feed:
+  Enabled: false
+  Channel-ID: ""
+  Color: "#F59E0B"
 
 Embed:
   Title: "🎮 BedWars Stats for **{PLAYER}**"
@@ -14,7 +24,7 @@ Stats:
     Value: "```{LEVEL}```"
   BedDestroyed:
     Enable: true
-    Name: "🛏️ BedDestroyed"
+    Name: "🛏️ Beds Destroyed"
     Value: "```{BEDDESTROYED}```"
   Death:
     Enable: true
@@ -26,11 +36,11 @@ Stats:
     Value: "```{FINALKILLS}```"
   FinalDeath:
     Enable: true
-    Name: "☠️ Final Death"
+    Name: "☠️ Final Deaths"
     Value: "```{FINALDEATH}```"
   GamePlayed:
     Enable: true
-    Name: "🎮 Game Played"
+    Name: "🎮 Games Played"
     Value: "```{GAMEPLAYED}```"
   Kills:
     Enable: true
@@ -46,10 +56,9 @@ Stats:
     Value: "```{WIN}```"
   WinStreak:
     Enable: false
-    Name: "🛡️ WinStreak"
+    Name: "🛡️ Win Streak"
     Value: "```{WINSTREAK}```"
   BestWinStreak:
     Enable: false
-    Name: "🕵️‍♂️ Best WinStreak"
+    Name: "🏆 Best Win Streak"
     Value: "```{BESTWINSTREAK}```"
-

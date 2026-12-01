@@ -1,0 +1,70 @@
+# ==============================================================================
+#  DiscordUtils — Rank <-> Discord Role & Nickname Sync (modules/rolesync.yml)
+# ==============================================================================
+#  QUICK START:
+#    1. Make sure your bot's role in Discord Server Settings -> Roles is dragged
+#       ABOVE every role you want the bot to assign/remove!
+#    2. Under Role-Sync.Mappings below, enter your Minecraft group name (e.g. vip)
+#       and paste the matching Discord Role ID.
+#    3. Run /du reload in-game. Syncs happen LIVE with LuckPerms, on join,
+#       every 5 minutes, and whenever a player runs /sync in Discord!
+# ==============================================================================
+
+Version: '${project.version}'
+
+# Discord slash command name (/sync [player])
+Command: "sync"
+
+# Your Discord Server (Guild) ID — leave empty ("") to auto-detect your main server
+Guild-ID: ""
+
+# Sync a linked player's roles & nickname automatically when they join Minecraft
+Sync-On-Join: true
+
+# How often to re-sync all online linked players (in seconds, minimum 60)
+Sync-Interval-Seconds: 300
+
+# ==============================================================================
+#  Minecraft Rank -> Discord Role Sync
+# ==============================================================================
+Role-Sync:
+  Enabled: true
+  # Remove mapped Discord roles if the player loses that rank in Minecraft
+  # Safe: Discord roles NOT listed in Mappings below are NEVER touched!
+  Remove-Unmatched-Roles: true
+  # Recommended: prevents server OPs from falsely matching every Permission-based rank
+  Ignore-Op-For-Permissions: true
+
+  # Map Minecraft ranks -> Discord Role IDs.
+  # Each entry can match by:
+  #   - Group: "vip"                 (LuckPerms group or group.vip permission)
+  #   - Permission: "my.custom.perm" (any Bukkit permission node)
+  #   - Placeholder: "%vault_group%" + Equals: "vip" (any PlaceholderAPI value)
+  Mappings:
+    - Group: "vip"
+      Role-ID: ""
+    - Group: "mvp"
+      Role-ID: ""
+    - Group: "admin"
+      Role-ID: ""
+
+# ==============================================================================
+#  Optional Reverse Sync: Discord Role -> Minecraft Rank
+# ==============================================================================
+Discord-To-Minecraft:
+  # Set to true to run Grant/Revoke commands when a mapped Discord role is added/removed
+  Enabled: false
+  # Placeholders: {player}, {group}, {role}
+  Grant-Command: "lp user {player} parent add {group}"
+  Revoke-Command: "lp user {player} parent remove {group}"
+
+# ==============================================================================
+#  Discord Nickname Sync
+# ==============================================================================
+Nickname-Sync:
+  Enabled: true
+  # Placeholders: {player} plus any %PlaceholderAPI% (color codes stripped, max 32 chars)
+  # Example: "[%vault_group%] {player}" or just "{player}"
+  Format: "{player}"
+  # Skip Discord members with Administrator permission (server owner is always skipped safely)
+  Skip-Admins: true

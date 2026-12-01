@@ -1,16 +1,161 @@
+# ==============================================================================
+#  DiscordUtils — Profile & Compare Module (modules/profile.yml)
+# ==============================================================================
+#  QUICK START:
+#    1. Run "/profile preset survival" in-game to add ready-to-use stats!
+#       (Or add custom stats with: /profile add <Category> <Title> <%placeholder%>)
+#    2. Run "/profile" or "/compare" in Discord!
+#    3. Want to customize the PNG card layout, positions, sizes, or add a logo?
+#       Edit plugins/DiscordUtils/cards/profile.yml (auto-reloads on save!)
+# ==============================================================================
+
 Version: '${project.version}'
 
+# Discord slash command names
 Command: "profile"
+Compare-Command: "compare"
 
+# Display mode for /profile and /compare:
+#   BOTH  = Starts on PNG Card and shows the Card <-> Embed toggle button
+#   CARD  = PNG Image Card only (hides toggle button)
+#   EMBED = Discord Embed only (hides toggle button)
+Display-Mode: "BOTH"
+
+Components:
+  # Show the 🎨 Theme picker button on /profile messages
+  Theme-Button: true
+
+# ==============================================================================
+#  PNG Profile Card Settings (Full layout/positions in cards/profile.yml)
+# ==============================================================================
+Card:
+  # Custom background image:
+  #   - Local file: drop a .png/.jpg in plugins/DiscordUtils/backgrounds/ -> "my_bg.png"
+  #   - Direct URL: "https://example.com/banner.png"
+  #   - Leave empty ("") to use the bundled RPG background or theme gradient
+  # Tip: You can also change this live in-game via /profile background <file|url|reset>
+  Background-Image: ""
+  # Dark overlay strength over background images (0 = none, 100 = very dark)
+  Background-Dim: 55
+  # Optional custom .ttf font inside plugins/DiscordUtils/fonts/ (empty = system Sans-Serif)
+  Font: ""
+  Bio-Max-Length: 90
+  Use-Bundled-Background: true
+  Accent-Color: "#38BDF8"
+  # Optional PlaceholderAPI text shown next to badges (e.g. "%vault_prefix%")
+  Subtitle-Placeholder: "%vault_prefix%"
+  Body-Render-URL: "https://mc-heads.net/body/{PLAYER}/right"
+  Max-Stats: 10
+  Footer: "Requested by {AUTHOR}"
+
+  # Automatic badges from installed hooks (Geyser/Floodgate, Lands, Towny, SimpleClans)
+  Auto-Badges:
+    Bedrock:
+      Enabled: true
+      Label: "BEDROCK"
+      Color: "#06B6D4"
+    Social-Group:
+      Enabled: true
+      # Leave Color empty ("") to use default plugin color (Lands=green, Towny=blue, SimpleClans=gold)
+      Color: ""
+
+  # Custom header pill badges (up to 3 matching badges rendered per player)
+  # Match by Permission (when online) or Placeholder (+ optional Equals value)
+  # Set to "Badges: []" to disable custom badges.
+  Badges:
+    - Label: "STAFF"
+      Color: "#EF4444"
+      Permission: "discordutils.admin"
+    - Label: "VIP"
+      Color: "#F59E0B"
+      Permission: "group.vip"
+
+# ==============================================================================
+#  Offline Stat Snapshot Cache
+#  Saves persistent stats when a player quits so offline /profile looks complete.
+#  Live/ephemeral stats (ping, online, AFK, coords) are NEVER cached!
+# ==============================================================================
+Snapshot-Cache:
+  Enabled: true
+  Excluded-Placeholders:
+    - "%player_ping%"
+    - "%player_online%"
+    - "%player_is_online%"
+    - "%player_world%"
+    - "%player_x%"
+    - "%player_y%"
+    - "%player_z%"
+    - "%essentials_afk%"
+  Excluded-Keywords:
+    - "ping"
+    - "online"
+    - "afk"
+    - "tps"
+    - "mspt"
+
+  # Selectable player card themes (/profile theme <id> or Discord 🎨 Theme button)
+  Themes:
+    default:
+      Name: "Cyan Frost"
+      Accent: "#38BDF8"
+      Background-Start: "#0F172A"
+      Background-End: "#1E293B"
+      Use-Bundled-Background: true
+      Background-Image: ""
+    crimson:
+      Name: "Crimson Ember"
+      Accent: "#F43F5E"
+      Background-Start: "#2A0A12"
+      Background-End: "#4C0519"
+      Use-Bundled-Background: false
+    emerald:
+      Name: "Emerald Grove"
+      Accent: "#10B981"
+      Background-Start: "#042F2E"
+      Background-End: "#064E3B"
+      Use-Bundled-Background: false
+    gold:
+      Name: "Royal Gold"
+      Accent: "#F59E0B"
+      Background-Start: "#1C1917"
+      Background-End: "#451A03"
+      Use-Bundled-Background: false
+    amethyst:
+      Name: "Amethyst Void"
+      Accent: "#A855F7"
+      Background-Start: "#1E1035"
+      Background-End: "#3B0764"
+      Use-Bundled-Background: false
+    midnight:
+      Name: "Midnight Neon"
+      Accent: "#22D3EE"
+      Background-Start: "#020617"
+      Background-End: "#0F172A"
+      Use-Bundled-Background: false
+
+# ==============================================================================
+#  Rich Discord Embed Settings (used when Display-Mode is EMBED or toggled)
+# ==============================================================================
 Embed:
-  Title: "🎮 Stats for **{PLAYER}**"    # {PLAYER} -> player name
-  Thumbnail: "https://minotar.net/helm/{PLAYER}/100.png"     # {PLAYER} -> player name, {UUID} -> player UUID.
+  # Placeholders: {PLAYER}, {CATEGORY}
+  Title: "🎮 {PLAYER}'s Profile • {CATEGORY}"
+  Thumbnail: "https://minotar.net/helm/{PLAYER}/100.png"
+  Image: ""
+  Description: "Viewing **{CATEGORY}** statistics for **{PLAYER}**"
+  Status:
+    Online: "● Online"
+    Offline: "○ Offline"
+    Afk: "● AFK"
+    OnlineColor: "#22C55E"
+    OfflineColor: "#EF4444"
+    AfkColor: "#F59E0B"
+  # Character replaced with a space in stat titles (e.g. Play_Time -> Play Time)
+  Separator: "_"
   Empty-Field: "---"
-  Separator: "%"
   Field:
     InLine: true
-    Title: "{TITLE}"   # {TITLE} -> Field Title
-    Value: "```{VALUE}```"   # {VALUE} -> Field Value
+    Title: "**{TITLE}**"
+    Value: "```{VALUE}```"
   Footer:
-    Text: "{AUTHOR}" # {AUTHOR} = Discord Name & Discriminator
+    Text: "Category: {CATEGORY} • Requested by {AUTHOR}"
     Timestamp: true

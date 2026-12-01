@@ -1,22 +1,61 @@
+# ==============================================================================
+#                     DiscordUtils v${project.version} — Main Configuration
+# ==============================================================================
+#  QUICK START (3 Steps):
+#    1. Create a bot at https://discord.com/developers/applications
+#    2. In the Bot tab, enable "Server Members Intent" & "Message Content Intent"
+#    3. Paste your Bot Token below, save, and restart the server!
+#
+#  HOW TO COPY DISCORD IDs (Channel / Role / User / Server IDs):
+#    Discord Settings -> Advanced -> Turn ON "Developer Mode"
+#    Then right-click any channel, role, or user and click "Copy ID".
+#
+#  CUSTOMIZE CARD DESIGNS:
+#    Edit plugins/DiscordUtils/cards/*.yml (auto-reloads on save, no restart!)
+#  CHANGE LANGUAGE / MESSAGES:
+#    Edit plugins/DiscordUtils/lang/en.yml (or copy to lang/<code.yml>)
+# ==============================================================================
+
 Version: '${project.version}'
 
+# --- General Settings ---
 Config:
+  # Language file loaded from plugins/DiscordUtils/lang/<Language>.yml
+  Language: "en"
+  # Notify ops on join when a newer version of DiscordUtils is released
   Update-Notify: true
 
+# --- Database Storage (used by Profile stats, bios, themes & offline snapshots) ---
+# Tip: SQLite works out of the box with zero setup!
 Database:
+  # Supported URLs:
+  #   SQLite:     jdbc:sqlite:DiscordUtils.sqlite
+  #   MySQL:      jdbc:mysql://localhost:3306/discordutils
+  #   MariaDB:    jdbc:mariadb://localhost:3306/discordutils
+  #   PostgreSQL: jdbc:postgresql://localhost:5432/discordutils
   URL: "jdbc:sqlite:DiscordUtils.sqlite"
-  User:
-  Password:
+  User: ""
+  Password: ""
 
+# --- Discord Bot Settings ---
 Bot:
+  # Paste your Discord Bot Token inside the quotes
   Token: ""
-  Status: "ONLINE"  # ONLINE, IDLE, DO_NOT_DISTURB, OFFLINE
+  # Options: ONLINE, IDLE, DO_NOT_DISTURB, INVISIBLE
+  Status: "ONLINE"
+  # Default bot status text (overridden if ServerStatus Dynamic-Activity is enabled)
   Activity:
+    # Options: PLAYING, WATCHING, LISTENING, COMPETING
     Type: "PLAYING"
     Name: "Minecraft"
 
+# --- Enable / Disable Modules ---
+# Each enabled module generates its own config file inside plugins/DiscordUtils/modules/
 Modules:
-  Profile: true
-  Essentials: true
-  BedWars: false
-
+  Profile: true         # /profile & /compare PNG cards + embeds (modules/profile.yml)
+  ChatSync: true        # Minecraft <-> Discord chat + /sc staff chat (modules/chat.yml)
+  ServerStatus: true    # Live status panel, 24h graph, health & activity (modules/status.yml)
+  Leaderboard: true     # ajLeaderboards /top & live boards (modules/leaderboard.yml)
+  RoleSync: true        # Rank <-> Discord role & nickname sync (modules/rolesync.yml)
+  Integrations: true    # LiteBans, GrimAC/Vulcan, NuVotifier, AuraSkills/mcMMO (modules/integrations.yml)
+  BedWars: false        # BedWars1058 / MBedWars / ScreamingBedWars stats & feed

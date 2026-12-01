@@ -1,0 +1,21 @@
+# Maven build output
+target/
+dependency-reduced-pom.xml
+
+# IDE & editor files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Local databases & logs
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

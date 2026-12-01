@@ -1,0 +1,61 @@
+# ==============================================================================
+#  DiscordUtils — Leaderboard PNG Card Layout Designer (cards/leaderboard.yml)
+# ==============================================================================
+#  TIP 1: Changes apply INSTANTLY when you save this file!
+#  TIP 2: Set "Debug-Grid: true" to overlay a 50px X/Y coordinate ruler on the PNG.
+# ==============================================================================
+
+Debug-Grid: false
+
+Canvas:
+  Width: 900
+  Height: 560
+  Font: ""               # optional .ttf inside plugins/DiscordUtils/fonts/
+  Gradient-Start: "#0B1120"
+  Gradient-End: "#1E293B"
+
+Panel-Style:
+  Fill-Color: "#0F172A"
+  Fill-Opacity: 200
+  Border-Color: "#FFFFFF"
+  Border-Opacity: 36
+  Corner-Radius: 16
+
+Elements:
+  Header:
+    Visible: true
+    X: 24
+    Y: 18
+    Width: 852
+    Height: 66
+    Title-Font-Size: 24
+    Title-Color: "#FFFFFF"
+    Show-Timeframe-Pill: true
+
+  Podium:
+    Visible: true
+    # Positions for #1 (Center), #2 (Left), #3 (Right) on Page 1
+    First:  { X: 304, Y: 98,  Width: 292, Height: 164, Color: "#FACC15" }
+    Second: { X: 24,  Y: 118, Width: 266, Height: 144, Color: "#CBD5E1" }
+    Third:  { X: 610, Y: 126, Width: 266, Height: 136, Color: "#FB923C" }
+
+  Rows:
+    Visible: true
+    X: 24
+    Width: 852
+    # Y and Height when Podium is shown (Page 1) vs when Podium is hidden (Page 2+)
+    Y-With-Podium: 276
+    Height-With-Podium: 232
+    Y-Full: 102
+    Height-Full: 406
+
+  Footer:
+    Visible: true
+    Y: 542
+    Font-Size: 12
+    Color: "#94A3B8"
+    Show-Self-Rank: true
+
+# Add custom logos, watermarks, or boxes anywhere on the leaderboard card!
+# Placeholders for TEXT: {TITLE}, {TIMEFRAME}, {PAGE}, {PAGES}
+Custom-Elements: []

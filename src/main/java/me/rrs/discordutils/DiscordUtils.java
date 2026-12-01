@@ -1,181 +1,179 @@
 package me.rrs.discordutils;
 
-import dev.dejvokep.boostedyaml.YamlDocument;
-import dev.dejvokep.boostedyaml.dvs.Pattern;
-import dev.dejvokep.boostedyaml.dvs.segment.Segment;
-import dev.dejvokep.boostedyaml.settings.dumper.DumperSettings;
-import dev.dejvokep.boostedyaml.settings.general.GeneralSettings;
-import dev.dejvokep.boostedyaml.settings.loader.LoaderSettings;
-import dev.dejvokep.boostedyaml.settings.updater.UpdaterSettings;
-import me.rrs.discordutils.bedwars.bedwars1058.BedWars1058Core;
-import me.rrs.discordutils.bedwars.mbedwars.MBedWarsCore;
-import me.rrs.discordutils.bedwars.screamingbw.ScreamingCore;
-import me.rrs.discordutils.leaderboard.LeaderboardCore;
-import me.rrs.discordutils.profile.ProfileCore;
-import me.rrs.discordutils.utils.UpdateAPI;
-import net.dv8tion.jda.api.JDA;
-import net.dv8tion.jda.api.JDABuilder;
-import net.dv8tion.jda.api.OnlineStatus;
-import net.dv8tion.jda.api.entities.Activity;
-import net.dv8tion.jda.api.interactions.commands.OptionType;
-import net.dv8tion.jda.api.interactions.commands.build.SlashCommandData;
-import net.dv8tion.jda.api.requests.GatewayIntent;
+import me.rrs.discordutils.command.DiscordUtilsCommand;
+import me.rrs.discordutils.config.ConfigManager;
+import me.rrs.discordutils.config.LangManager;
+import me.rrs.discordutils.database.DatabaseManager;
+import me.rrs.discordutils.discord.BotManager;
+import me.rrs.discordutils.discord.PlayerResolver;
+import me.rrs.discordutils.module.ModuleManager;
+import me.rrs.discordutils.modules.bedwars.BedWars1058Module;
+import me.rrs.discordutils.modules.bedwars.MBedWarsModule;
+import me.rrs.discordutils.modules.bedwars.ScreamingBedWarsModule;
+import me.rrs.discordutils.modules.chatsync.ChatSyncModule;
+import me.rrs.discordutils.modules.integrations.IntegrationsModule;
+import me.rrs.discordutils.modules.leaderboard.LeaderboardModule;
+import me.rrs.discordutils.modules.profile.ProfileModule;
+import me.rrs.discordutils.modules.rolesync.RoleSyncModule;
+import me.rrs.discordutils.modules.status.ServerStatusModule;
+import me.rrs.discordutils.scheduler.TaskScheduler;
+import me.rrs.discordutils.util.UpdateChecker;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
-import org.bukkit.World;
-import org.bukkit.entity.Player;
+import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitRunnable;
 
-import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.logging.Level;
 
+/**
+ * Main entrypoint for DiscordUtils. Coordinates core services and module lifecycles.
+ */
 public final class DiscordUtils extends JavaPlugin {
 
+    private static final int BSTATS_PLUGIN_ID = 19777;
+    private static final long UPDATE_CHECK_INTERVAL_SECONDS = 30L * 60L;
 
-    private static DiscordUtils instance;
-    private YamlDocument config;
-    private CoreDatabase database;
-    private JDA jda;
-    private final ArrayList<SlashCommandData> commands = new ArrayList<>();
-    private File modulesDir;
-    private final ArrayList<YamlDocument> reloadList = new ArrayList<>();
-
-
-    public static DiscordUtils getInstance() {
-        return instance;
-    }
-    public YamlDocument getConfiguration() {
-        return config;
-    }
-    public JDA getJda() {
-        return jda;
-    }
-    public List<SlashCommandData> getCommands() {
-        return commands;
-    }
-    public CoreDatabase getDatabase() {
-        return database;
-    }
-    public File getModulesFolder(){
-        return modulesDir;
-    }
-    public ArrayList<YamlDocument> getReloadList() {
-        return reloadList;
-    }
-
+    private TaskScheduler taskScheduler;
+    private ConfigManager configManager;
+    private LangManager langManager;
+    private DatabaseManager databaseManager;
+    private BotManager botManager;
+    private PlayerResolver playerResolver;
+    private ModuleManager moduleManager;
+    private UpdateChecker updateChecker;
 
     @Override
-    public void onLoad(){
-        new Metrics(this, 19777);
+    public void onEnable() {
+        getLogger().info("");
+        getLogger().info("    " + getPluginMeta().getName() + " v" + getPluginMeta().getVersion());
+        getLogger().info("    Running on " + Bukkit.getName());
+        getLogger().info("");
+
+        this.taskScheduler = new TaskScheduler(this);
+        this.configManager = new ConfigManager(this);
+        this.langManager = new LangManager(this);
+        this.databaseManager = new DatabaseManager(this);
+        this.botManager = new BotManager(this);
+        this.playerResolver = new PlayerResolver();
+        this.moduleManager = new ModuleManager(this);
+        this.updateChecker = new UpdateChecker(this);
 
         try {
-            config = YamlDocument.create(new File(getDataFolder(), "config.yml"), getResource("config.yml"),
-                    GeneralSettings.DEFAULT,
-                    LoaderSettings.builder().setAutoUpdate(true).build(),
-                    DumperSettings.DEFAULT,
-                    UpdaterSettings.builder().setAutoSave(true).setVersioning(new Pattern(Segment.range(1, Integer.MAX_VALUE),
-                            Segment.literal("."), Segment.range(0, 100)), "Version").build());
+            configManager.loadMainConfig();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            getLogger().log(Level.SEVERE, "Failed to load config.yml. Disabling DiscordUtils.", e);
+            Bukkit.getPluginManager().disablePlugin(this);
+            return;
         }
-        modulesDir = new File(getDataFolder(), File.separator + "modules");
-    }
+        langManager.load(configManager.getMainConfig().getString("Config.Language", "en"));
 
-    @Override
-    public void onEnable()  {
-
-        Bukkit.getLogger().info("");
-        Bukkit.getLogger().info("    " + getDescription().getName() + " v" + getDescription().getVersion());
-        Bukkit.getLogger().info("    " + "Running on " + Bukkit.getName());
-        Bukkit.getLogger().info("");
-
+        // Initialize bStats safely in onEnable
         try {
-            new BukkitRunnable() {
-                @Override
-                public void run() {
-                    updateChecker();
+            new Metrics(this, BSTATS_PLUGIN_ID);
+        } catch (Exception e) {
+            getLogger().log(Level.FINE, "bStats metrics unavailable: " + e.getMessage());
+        }
+
+        registerMainCommand();
+        registerModules();
+
+        // Schedule periodic GitHub update checks
+        taskScheduler.runTimerAsync(updateChecker::checkForUpdates, 5L, UPDATE_CHECK_INTERVAL_SECONDS);
+
+        // Initialize database and JDA asynchronously, then enable modules on the global region thread
+        taskScheduler.runAsync(() -> {
+            try {
+                databaseManager.initialize(configManager.getMainConfig());
+            } catch (Exception e) {
+                getLogger().log(Level.SEVERE, "Failed to initialize database. Modules requiring storage will not start.", e);
+                return;
+            }
+
+            boolean connected = botManager.connect(configManager.getMainConfig());
+            if (!connected) {
+                return;
+            }
+
+            taskScheduler.runGlobal(() -> {
+                if (isEnabled()) {
+                    moduleManager.enableEligibleModules();
                 }
-            }.runTaskTimerAsynchronously(this, 0L, 20L * 60L * 30L);
-        }catch (UnsupportedOperationException ignored) {}
-
-        instance = this;
-        database = new CoreDatabase();
-        database.setupDataSource();
-
-        Bukkit.getLogger().info("[DiscordUtils] Loading bot...");
-        loadBot();
-
-
-        if (config.getBoolean("Modules.Profile")) {
-            ProfileCore.loadModule();
-        }
-        if (config.getBoolean("Modules.BedWars") && Bukkit.getPluginManager().isPluginEnabled("BedWars1058")) {
-            BedWars1058Core.loadModule();
-        }
-        if (config.getBoolean("Modules.BedWars") && Bukkit.getPluginManager().isPluginEnabled("MBedwars")) {
-            MBedWarsCore.loadModule();
-        }
-        if (config.getBoolean("Modules.BedWars") && Bukkit.getPluginManager().isPluginEnabled("BedWars")) {
-            ScreamingCore.loadModule();
-        }
-
-        //LeaderboardCore.loadModule();
-
-        jda.updateCommands().addCommands(commands).queue();
-
-        getCommand("discordutils").setExecutor(new Commands());
-
+            });
+        });
     }
 
     @Override
     public void onDisable() {
-        if (jda != null) {
-            jda.shutdown();
+        if (moduleManager != null) {
+            moduleManager.disableAll();
+        }
+        if (taskScheduler != null) {
+            taskScheduler.cancelAll();
+        }
+        if (botManager != null) {
+            botManager.shutdown();
+        }
+        if (databaseManager != null) {
+            databaseManager.close();
         }
     }
 
-    private void loadBot() {
-
-
-        jda = JDABuilder.createDefault(config.getString("Bot.Token"))
-                .enableIntents(GatewayIntent.MESSAGE_CONTENT)
-                .setAutoReconnect(true)
-                .setActivity(Activity.of(Activity.ActivityType.valueOf(config.getString("Bot.Activity.Type")),
-                        config.getString("Bot.Activity.Name")))
-                .setStatus(OnlineStatus.valueOf(config.getString("Bot.Status")))
-                .build();
-        try {
-            jda.awaitReady();
-            Bukkit.getLogger().info("[DiscordUtils] Logged as " + jda.getSelfUser().getName());
-        } catch (InterruptedException ignored) {
+    public void reloadPlugin() throws IOException {
+        configManager.reloadAll();
+        langManager.reload(configManager.getMainConfig().getString("Config.Language", "en"));
+        botManager.updatePresence(configManager.getMainConfig());
+        if (botManager.isConnected()) {
+            moduleManager.reloadModules();
         }
     }
 
-    private void updateChecker() {
-        UpdateAPI updateAPI = new UpdateAPI();
-
-        if (updateAPI.hasGithubUpdate("RRS-9747", "DiscordUtils")) {
-            String newVersion = updateAPI.getGithubVersion("RRS-9747", "DiscordUtils");
-            if (config.getBoolean("Config.Update-Notify")) {
-                for (Player p : Bukkit.getOnlinePlayers()) {
-                    if (p.hasPermission("discordutils.notify")) {
-                        p.sendMessage("--------------------------------");
-                        p.sendMessage("You are using DiscordUtils " + getDescription().getVersion());
-                        p.sendMessage("However version " + newVersion + " is available.");
-                        p.sendMessage("You can download it from: " + "https://www.spigotmc.org/resources/107771/");
-                        p.sendMessage("--------------------------------");
-                    }
-                }
-            }
-            Bukkit.getLogger().info("--------------------------------");
-            Bukkit.getLogger().info("You are using DiscordUtils " + getDescription().getVersion());
-            Bukkit.getLogger().info("However version " + newVersion + " is available.");
-            Bukkit.getLogger().info("You can download it from: " + "https://www.spigotmc.org/resources/107771/");
-            Bukkit.getLogger().info("--------------------------------");
-
+    private void registerMainCommand() {
+        PluginCommand command = getCommand("discordutils");
+        if (command != null) {
+            DiscordUtilsCommand executor = new DiscordUtilsCommand(this);
+            command.setExecutor(executor);
+            command.setTabCompleter(executor);
         }
+    }
+
+    private void registerModules() {
+        moduleManager.register(new ProfileModule(this));
+        moduleManager.register(new ChatSyncModule(this));
+        moduleManager.register(new ServerStatusModule(this));
+        moduleManager.register(new LeaderboardModule(this));
+        moduleManager.register(new RoleSyncModule(this));
+        moduleManager.register(new IntegrationsModule(this));
+        moduleManager.register(new BedWars1058Module(this));
+        moduleManager.register(new MBedWarsModule(this));
+        moduleManager.register(new ScreamingBedWarsModule(this));
+    }
+
+    public TaskScheduler getTaskScheduler() {
+        return taskScheduler;
+    }
+
+    public ConfigManager getConfigManager() {
+        return configManager;
+    }
+
+    public LangManager getLangManager() {
+        return langManager;
+    }
+
+    public DatabaseManager getDatabaseManager() {
+        return databaseManager;
+    }
+
+    public BotManager getBotManager() {
+        return botManager;
+    }
+
+    public PlayerResolver getPlayerResolver() {
+        return playerResolver;
+    }
+
+    public ModuleManager getModuleManager() {
+        return moduleManager;
     }
 }
